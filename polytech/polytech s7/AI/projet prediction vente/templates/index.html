@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système de Prédiction des Ventes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Système de Prédiction des Ventes</h1>
+            <p class="subtitle">Régression Linéaire pour la Prédiction des Ventes</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-box">
+                <h2>1. Importer un fichier CSV</h2>
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="fileInput" name="file" accept=".csv" required>
+                        <label for="fileInput" class="file-label">
+                            <span class="file-icon">📁</span>
+                            <span class="file-text">Choisir un fichier CSV</span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nDays">Nombre de jours à prédire :</label>
+                        <input type="number" id="nDays" name="n_days" value="7" min="1" max="365" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" id="submitBtn">
+                        <span class="btn-text">Analyser et Prédire</span>
+                        <span class="btn-loader" id="loader" style="display: none;">⏳</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+        <div id="resultsSection" style="display: none;">
+            <div class="metrics-section">
+                <h2>📈 Métriques du Modèle</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Score R²</div>
+                        <div class="metric-value" id="r2Score">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">MAE</div>
+                        <div class="metric-value" id="mae">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">RMSE</div>
+                        <div class="metric-value" id="rmse">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Coefficient</div>
+                        <div class="metric-value" id="coefficient">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <h2>📊 Graphique des Prédictions</h2>
+                <div class="chart-container">
+                    <img id="chartImage" src="" alt="Graphique des prédictions">
+                </div>
+            </div>
+
+            <div class="predictions-section">
+                <div class="section-header">
+                    <h2>🔮 Prédictions Futures</h2>
+                    <button class="btn-secondary" id="exportBtn">📥 Exporter en CSV</button>
+                </div>
+                <div class="table-container">
+                    <table id="predictionsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Ventes Prédites</th>
+                            </tr>
+                        </thead>
+                        <tbody id="predictionsBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="historical-section">
+                <h2>📜 Données Historiques</h2>
+                <div class="table-container">
+                    <table id="historicalTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Ventes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historicalBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
